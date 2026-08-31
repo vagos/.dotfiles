@@ -41,7 +41,7 @@ print_events = false
 render_timer = false
 
 [font]
-size = 7.0
+size = 8
 [font.bold]
 family = "monospace"
 style = "Bold"
