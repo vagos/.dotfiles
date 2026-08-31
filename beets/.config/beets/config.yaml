@@ -1,13 +1,17 @@
 directory: /mnt/dj/music
 library: ~/.local/share/beets/library.db
+id3v23: no
 import:
   move: yes
+  incremental: yes
 paths:
-  singleton: $artist/$title
+  default: $albumartist/$album/$track $title
+  singleton: _singles/$artist/$title
 plugins:
   - edit
   - info
   - describe
+  - unimported
   - badfiles
   - fromfilename  
   - fetchart 
@@ -20,8 +24,13 @@ plugins:
   - play 
   - playlist
   - scrub
+  - chroma
+  - musicbrainz
+  - mbsync
+  - convert
   - spotify 
   - discogs
+  - missing
   - ytimport
 
 # Plugin-specific configuration
@@ -46,7 +55,15 @@ badfiles:
     commands:
         flac: flac --test --warnings-as-errors --silent
         opus: opusinfo -q
+        wav: sox --i
     show_output: false
+
+chroma:
+  auto: yes
+
+convert:
+  auto: yes
+  delete_originals: yes
 
 ytimport:
   directory: ~/.cache/beets/ytmusic
