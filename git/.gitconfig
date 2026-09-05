@@ -6,6 +6,7 @@
 	defaultBranch = main
 [alias]
 	staash = stash --all
+  spull = "!git stash push -u -m auto && git pull --rebase && git stash pop"
 [rerere]
 	enabled = true
 [gpg]
