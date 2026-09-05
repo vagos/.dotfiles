@@ -3,6 +3,13 @@ import os
 
 config.load_autoconfig()
 
+c.qt.force_software_rendering = "chromium"
+c.content.blocking.method = "both"
+c.content.blocking.adblock.lists = [
+    "https://easylist.to/easylist/easylist.txt",
+    "https://easylist.to/easylist/easyprivacy.txt",
+]
+
 start_page = os.environ.get("BROWSER_START_PAGE", "~/")
 
 c.url.start_pages = [start_page]
@@ -14,7 +21,7 @@ c.url.searchengines["wk"] = "https://en.wikipedia.org/w/index.php?title=Special:
 c.url.searchengines["DEFAULT"] = "https://www.google.com/search?q={}"
 
 c.content.fullscreen.window = True
-c.downloads.location.directory = "~/downloads"
+c.downloads.location.directory = "~/tmp"
 
 c.content.blocking.whitelist = ["www.googleadservices.com"]
 
