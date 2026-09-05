@@ -9,6 +9,7 @@ Plug 'urbit/hoon.vim'
 Plug 'zk-org/zk-nvim'
 Plug 'rkaminsk/vim-syntax-clingo'
 Plug 'kaarmu/typst.vim'
+Plug 'mcfiredrill/vim-liquidsoap'
 
 " LSP Support
 Plug 'williamboman/mason.nvim'

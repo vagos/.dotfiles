@@ -19,3 +19,10 @@ require("zk").setup({
     },
   },
 })
+
+vim.api.nvim_create_autocmd({ "BufRead", "BufNewFile" }, {
+  pattern = "*.liq",
+  callback = function()
+    vim.bo.filetype = "liquidsoap"
+  end,
+})
