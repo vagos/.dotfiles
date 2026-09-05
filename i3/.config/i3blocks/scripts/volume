@@ -1,37 +1,35 @@
 #!/bin/env bash
 
-AUDIO_HIGH_SYMBOL=${AUDIO_HIGH_SYMBOL:-''}
 
-AUDIO_MED_THRESH=${AUDIO_MED_THRESH:-50}
-AUDIO_MED_SYMBOL=${AUDIO_MED_SYMBOL:-''}
+med_thresh=50
+low_thresh=0
 
-AUDIO_LOW_THRESH=${AUDIO_LOW_THRESH:-0}
-AUDIO_LOW_SYMBOL=${AUDIO_LOW_SYMBOL:-''}
+high_symbol=''
+med_symbol=''
+low_symbol=''
+muted_symbol='婢'
 
-AUDIO_MUTED_SYMBOL=${AUDIO_MUTED_SYMBOL:-'婢'}
-
-SINK="@DEFAULT_SINK@"
+sink="@DEFAULT_SINK@"
 
 get_volume()
 {
 
-    VOL=$(pactl get-sink-volume $SINK | grep -oP '\d+%' | head -n 1 | grep -oP '\d+')
+    vol=$(pactl get-sink-volume $sink | grep -oP '\d+%' | head -n 1 | grep -oP '\d+')
+    muted=$(pactl get-sink-mute $sink)
 
-    MUTED=$(pactl get-sink-mute $SINK)
-
-    if [[ $MUTED =~ "no" ]] ; then
-        SYMB=$AUDIO_HIGH_SYMBOL
-        [[ $VOL -le $AUDIO_MED_THRESH ]] && SYMB=$AUDIO_MED_SYMBOL
-        [[ $VOL -le $AUDIO_LOW_THRESH ]] && SYMB=$AUDIO_LOW_SYMBOL
-        COLOR=$DEFAULT_COLOR
+    if [[ $muted =~ "no" ]] ; then
+        symb=$high_symbol
+        [[ $vol -le $med_thresh ]] && symb=$med_symbol
+        [[ $vol -le $low_thresh ]] && symb=$low_symbol
     else
-        SYMB=$AUDIO_MUTED_SYMBOL
-        COLOR=$MUTED_COLOR
+        symb=$muted_symbol
     fi
 
-    echo $SYMB $VOL%
+    echo $symb "$vol"%
 }
 
-while read -r event; do
+get_volume
+
+while read -r _; do
     get_volume
-done < <(pactl subscribe | stdbuf -oL grep change)
+done < <(pactl subscribe)
