@@ -7,6 +7,8 @@
 [alias]
 	staash = stash --all
   spull = "!git stash push -u -m auto && git pull --rebase && git stash pop"
+	substash = "!git submodule foreach --recursive -q 'git stash push -u -q -m stash-all || true' && git stash push -u -m stash-all"
+	subunstash = "!pop='git stash list -1 --format=%s | grep -q stash-all$ && git stash pop -q || true'; sh -c \"$pop\" && git submodule foreach --recursive -q \"$pop\""
 [rerere]
 	enabled = true
 [gpg]
