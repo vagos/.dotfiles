@@ -34,17 +34,18 @@ set -o vi
 bindkey -v
 
 # Aliases
-alias less='less -r'
 alias rg='rg --color=always'
 alias ls='ls --color=auto'
 alias mv='mv -i'
+alias cp='cp -i'
 alias lf='lfcd'
-alias ll='ls -alFh'
+alias ll='ls -1'
 alias tm='tmux'
-alias lg='lazygit'
+alias lg='lazygit -ucd ~/.config/lazygit'
 alias vim='nvim'
 alias vi='vim' 
 alias vr='nv-remote' # open file on remote instance
+alias cat='bat -p -P'
 
 alias buku='buku --np'
 alias xclip='xclip -selection clipboard'
