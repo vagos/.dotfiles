@@ -14,6 +14,7 @@ export BROWSER_START_PAGE="vagos.lamprou.xyz"
 export LS_COLORS='di=01;34'
 export CRYPTOGRAPHY_OPENSSL_NO_LEGACY=1
 
+command -v open &>/dev/null ||
 open() 
 {
     ( nohup xdg-open "$@" &>/dev/null & )
