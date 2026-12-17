@@ -16,3 +16,5 @@ require'treesitter-context'.setup{
 vim.keymap.set("n", "[c", function()
   require("treesitter-context").go_to_context()
 end, { silent = true })
+
+vim.keymap.set("n", "<leader>tc", ":TSContextToggle<cr>", { silent = true, noremap = true })
