@@ -15,7 +15,21 @@ for _, server_name in ipairs(mason_lspconfig.get_installed_servers()) do
     capabilities = capabilities,
   }
 
+  if server_name == "ts_ls" then
+    config.filetypes = { "javascript", "javascriptreact", "typescript", "typescriptreact" }
+  end
+
   if server_name == "lua_ls" then
+    local root_markers = vim.lsp.config.lua_ls.root_markers
+    -- Resolve roots here so Neovim cannot fall back to the home directory.
+    config.root_markers = {}
+    config.root_dir = function(buf, on_dir)
+      local root = vim.fs.root(buf, root_markers)
+      if root == vim.uv.os_homedir() or root == "/" then
+        root = nil
+      end
+      on_dir(root)
+    end
     config.settings = {
       Lua = {
         diagnostics = {
