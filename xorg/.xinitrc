@@ -9,8 +9,7 @@ mpris-proxy   & # bluetooth headset gestures
 xscreensaver --no-splash & # screen saver
 lightson+ -d 5 & # screen saver supressor
 
-setxkbmap -option caps:escape 
-setxkbmap -model pc105 -layout us,gr -variant qwerty -option grp:lctrl_lwin_toggle
+setxkbmap -model pc105 -layout us,gr -option '' -option caps:escape,grp:lctrl_lwin_toggle,terminate:ctrl_alt_bksp,keypad:pointerkeys
 
 # Disable screen sleep
 xset s off 
