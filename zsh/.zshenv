@@ -31,7 +31,6 @@ export XDG_DATA_HOME="$HOME/.local/share"
 PATH=$PATH:$HOME/.local/bin:$HOME/bin
 PATH=$PATH:$HOME/.local/share/gem/ruby/3.0.0/bin
 PATH=$PATH:$HOME/.gem/ruby/3.0.0/bin
-PATH=$PATH:/root/.gem/ruby/3.0.0/bin
 PATH=$PATH:$HOME/.cargo/bin
 PATH=$PATH:/var/lib/snapd/snap/bin
 PATH=$PATH:$HOME/.npmg/bin
