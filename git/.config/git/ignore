@@ -1,0 +1,4 @@
+.DS_Store
+.env
+.claude
+github_pull_requests.json
