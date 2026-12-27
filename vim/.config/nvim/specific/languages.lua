@@ -26,3 +26,11 @@ vim.api.nvim_create_autocmd({ "BufRead", "BufNewFile" }, {
     vim.bo.filetype = "liquidsoap"
   end,
 })
+
+vim.g.lean_config = { mappings = true }
+
+-- vim-polyglot disables Neovim's .lean detection, which lean.nvim relies on.
+vim.api.nvim_create_autocmd({ "BufRead", "BufNewFile" }, {
+  pattern = "*.lean",
+  command = "setfiletype lean",
+})
