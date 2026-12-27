@@ -11,7 +11,7 @@ Plug 'rkaminsk/vim-syntax-clingo'
 Plug 'kaarmu/typst.vim'
 Plug 'mcfiredrill/vim-liquidsoap'
 Plug 'whonore/Coqtail', { 'for': 'coq' }
-Plug 'Julian/lean.nvim', { 'on': [] }
+Plug 'Julian/lean.nvim', { 'for': 'lean' }
 
 " LSP Support
 Plug 'williamboman/mason.nvim'
