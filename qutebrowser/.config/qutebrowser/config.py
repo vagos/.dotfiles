@@ -21,6 +21,7 @@ c.url.searchengines["wk"] = "https://en.wikipedia.org/w/index.php?title=Special:
 c.url.searchengines["DEFAULT"] = "https://www.google.com/search?q={}"
 
 c.content.fullscreen.window = True
+c.input.media_keys = True
 c.downloads.location.directory = "~/tmp"
 
 c.content.blocking.whitelist = ["www.googleadservices.com"]
