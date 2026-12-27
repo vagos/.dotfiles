@@ -32,4 +32,4 @@ get_volume
 
 while read -r _; do
     get_volume
-done < <(pactl subscribe)
+done < <(pactl subscribe | grep --line-buffered -E "'change' on (sink|server) ")
