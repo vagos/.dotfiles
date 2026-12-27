@@ -14,8 +14,8 @@ Plug 'whonore/Coqtail', { 'for': 'coq' }
 Plug 'Julian/lean.nvim', { 'for': 'lean' }
 
 " LSP Support
-Plug 'williamboman/mason.nvim'
-Plug 'williamboman/mason-lspconfig.nvim'
+Plug 'mason-org/mason.nvim'
+Plug 'mason-org/mason-lspconfig.nvim'
 Plug 'neovim/nvim-lspconfig'
 
 " Autocompletion
@@ -31,11 +31,11 @@ Plug 'hrsh7th/cmp-nvim-lsp-signature-help'
 Plug 'nvimtools/none-ls.nvim'
 
 "  Snippets
-Plug 'L3MON4D3/LuaSnip'
+Plug 'L3MON4D3/LuaSnip', { 'do': 'make install_jsregexp' }
 Plug 'rafamadriz/friendly-snippets'
 
 " Treesitter
-Plug 'nvim-treesitter/nvim-treesitter', {'do': ':TSUpdate'}
+Plug 'nvim-treesitter/nvim-treesitter', { 'branch': 'main', 'do': ':TSUpdate' }
 Plug 'nvim-treesitter/nvim-treesitter-textobjects', { 'branch': 'main' }
 Plug 'nvim-treesitter/nvim-treesitter-context'
 
