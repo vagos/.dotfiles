@@ -23,9 +23,8 @@ PROMPT_COLOR='blue'
 [[ $(hostname) == "desktop" ]] && PROMPT_ICON='🦍'
 [[ $(hostname) == "laptop" ]] && PROMPT_ICON='🐒'
 [[ $(hostname) == *mac* ]] && PROMPT_ICON='🍎'
-[[ $(whoami) == "root" ]] && PROMPT_ICON='👺' && PROMPT_COLOR="white" && PROMPT_ARROW='#'
 
-PROMPT="%F{$PROMPT_COLOR}[${PROMPT_ICON} %1~]$PROMPT_ARROW%f "
+PROMPT="%F{$PROMPT_COLOR}[$(whoami)@$(hostname) %1~]$PROMPT_ARROW%f "
 
 # Activate vim mode with <Escape>
 set -o vi

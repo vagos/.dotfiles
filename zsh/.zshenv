@@ -28,15 +28,18 @@ export XDG_DOWNLOAD_DIR="$HOME/downloads"
 export XDG_DATA_HOME="$HOME/.local/share"
 
 # Add stuff to PATH
-export PATH=$PATH:$HOME/.local/bin:$HOME/bin
-export PATH=$PATH:$HOME/.local/share/gem/ruby/3.0.0/bin
-export PATH=$PATH:$HOME/.gem/ruby/3.0.0/bin
-export PATH=$PATH:/root/.gem/ruby/3.0.0/bin
-export PATH=$PATH:$HOME/.cargo/bin
-export PATH=$PATH:/var/lib/snapd/snap/bin
-export PATH=$PATH:$HOME/.npmg/bin
-export PATH=$PATH:/opt/cuda/bin
-export PATH=$PATH:$HOME/.cache/yay/cuda-9.0/pkg/cuda-9.0/opt/cuda-9.0/bin
+PATH=$PATH:$HOME/.local/bin:$HOME/bin
+PATH=$PATH:$HOME/.local/share/gem/ruby/3.0.0/bin
+PATH=$PATH:$HOME/.gem/ruby/3.0.0/bin
+PATH=$PATH:/root/.gem/ruby/3.0.0/bin
+PATH=$PATH:$HOME/.cargo/bin
+PATH=$PATH:/var/lib/snapd/snap/bin
+PATH=$PATH:$HOME/.npmg/bin
+PATH=$PATH:/opt/cuda/bin
+PATH=$PATH:$HOME/.cache/yay/cuda-9.0/pkg/cuda-9.0/opt/cuda-9.0/bin
+PATH=$PATH:/opt/perl5/bin
+PATH="$HOME/.local/share/bin:$PATH"
+export PATH
 
 export MANPATH="${MANPATH-$(manpath)}:$HOME/.npmg/share/man"
 
@@ -48,3 +51,4 @@ export MANPATH="${MANPATH-$(manpath)}:$HOME/.npmg/share/man"
 # export LD_LIBRARY_PATH="/home/vagozino/.cache/yay/cuda-9.0/pkg/cuda-9.0/opt/cuda-9.0/lib64":$LD_LIBRARY_PATH
 
 export PKG_CONFIG_PATH=/usr/local/lib/pkgconfig
+export PERL5LIB=/opt/perl5/lib/perl5
