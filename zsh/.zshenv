@@ -28,7 +28,7 @@ export XDG_DOWNLOAD_DIR="$HOME/downloads"
 export XDG_DATA_HOME="$HOME/.local/share"
 
 # Add stuff to PATH
-PATH=$PATH:$HOME/.local/bin:$HOME/bin
+PATH=$HOME/.local/bin:$PATH:$HOME/bin
 PATH=$PATH:$HOME/.local/share/gem/ruby/3.0.0/bin
 PATH=$PATH:$HOME/.gem/ruby/3.0.0/bin
 PATH=$PATH:$HOME/.cargo/bin
