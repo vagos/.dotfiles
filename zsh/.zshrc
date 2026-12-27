@@ -36,6 +36,7 @@ set -o vi
 bindkey -v
 
 # Aliases
+alias sudo="sudo "
 alias rg='rg --color=always'
 alias ls='ls --color=auto'
 alias mv='mv -i'
