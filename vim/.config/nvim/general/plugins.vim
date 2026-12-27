@@ -124,9 +124,6 @@ Plug 'matze/vim-move'
 " Scratchpad
 Plug 'metakirby5/codi.vim'
 
-" Spelling
-Plug 'psliwka/vim-dirtytalk', { 'do': ':DirtytalkUpdate' }
-
 call plug#end()
 
 for file in split(glob("$HOME/.config/nvim/specific/*"), '\n')
