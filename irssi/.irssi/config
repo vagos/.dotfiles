@@ -72,15 +72,6 @@ servers = (
     tls_verify = "no";
     autoconnect = "yes";
     starttls = "yes";
-  },
-  {
-    address = "irc.libera.chat";
-    chatnet = "Libera";
-    port = "6667";
-    use_tls = "no";
-    tls_verify = "no";
-    autoconnect = "yes";
-    starttls = "yes";
   }
 );
 
