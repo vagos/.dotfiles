@@ -31,9 +31,12 @@ plugins:
   - spotify 
   - discogs
   - missing
-  - ytimport
+  # - ytimport
 
 # Plugin-specific configuration
+
+fetchart:
+  sources: "*"
 
 bandcamp: 
   art: true
