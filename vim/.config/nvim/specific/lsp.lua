@@ -45,11 +45,13 @@ vim.diagnostic.config({
     },
 })
 
-vim.lsp.handlers["textDocument/hover"] = vim.lsp.with(
-    vim.lsp.handlers.hover, {
-         border = "single",
-    }
-)
+vim.api.nvim_create_autocmd("LspAttach", {
+  callback = function(args)
+    vim.keymap.set("n", "K", function()
+      vim.lsp.buf.hover({ border = "single" })
+    end, { buffer = args.buf, silent = true })
+  end,
+})
 
 vim.keymap.set("n", "<C-k>", function()
   vim.diagnostic.open_float(nil, {
