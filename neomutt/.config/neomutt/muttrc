@@ -22,9 +22,13 @@ set mail_check=60 # to avoid lags using IMAP with some email providers (yahoo fo
 set use_threads = yes
 set edit_headers = yes
 set autoedit = yes
+set smart_wrap = yes
+set reflow_text = yes
+set reflow_wrap = 80
+set wrap = 80
 auto_view text/html		# automatically show html (mailcap uses lynx)
 auto_view application/pgp-encrypted
-#set display_filter = "tac | sed '/\\\[-- Autoview/,+1d' | tac" # Suppress autoview messages.
+set display_filter = "tac | sed '/\\\[-- Autoview/,+1d' | tac" # Suppress autoview messages.
 alternative_order text/plain text/enriched text/html
 
 
