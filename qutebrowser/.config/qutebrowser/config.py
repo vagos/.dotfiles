@@ -1,5 +1,6 @@
 # flake8: noqa: F821
 import os
+import shlex
 
 config.load_autoconfig()
 
@@ -33,6 +34,7 @@ config.bind('J', 'tab-prev')
 config.bind('K', 'tab-next')
 
 config.bind(',m', 'hint links spawn mpv {hint-url}')
+config.bind('gF', f'spawn --userscript {shlex.quote(str(config.configdir / 'userscripts' / 'openfeeds'))}')
 
 c.editor.command = ['alacritty', '-e', 'nvim', '{file}']
 

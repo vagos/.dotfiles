@@ -1,0 +1,210 @@
+#!/usr/bin/env python3
+
+import os
+import re
+import xml.etree.ElementTree as ET
+from concurrent.futures import ThreadPoolExecutor
+from urllib.error import HTTPError, URLError
+from urllib.parse import urljoin, urlsplit
+from urllib.request import Request, urlopen
+
+from bs4 import BeautifulSoup
+
+
+FEED_TYPE = re.compile(
+    r"^(?:application/(?:rss|rdf|atom)\+xml|application/xml|text/xml)$",
+    re.IGNORECASE,
+)
+FEED_PATH = re.compile(r"(?:^|/)(?:feed|feeds|rss|atom)(?:[./_-]|$)", re.IGNORECASE)
+FEED_LABELS = {"rss", "atom", "feed", "rss feed", "atom feed", "web feed"}
+COMMON_FEED_PATHS = (
+    "feed",
+    "feed/",
+    "feed.xml",
+    "feed/index.xml",
+    "feeds",
+    "feeds/",
+    "feeds/all.atom.xml",
+    "rss",
+    "rss/",
+    "rss.xml",
+    "rss/index.xml",
+    "atom.xml",
+    "index.xml",
+)
+MAX_DOWNLOAD = 2 * 1024 * 1024
+MAX_SITEMAPS = 12
+REQUEST_TIMEOUT = 4
+USER_AGENT = "qutebrowser-openfeeds/1.0"
+
+
+def is_feed_link(tag):
+    mime_type = tag.get("type", "").strip()
+    if FEED_TYPE.match(mime_type):
+        return True
+
+    href = tag.get("href", "")
+    path = urlsplit(href).path
+    if path.lower().endswith((".rss", ".atom", ".xml")):
+        return True
+    if FEED_PATH.search(path):
+        return True
+
+    label = " ".join(tag.get_text(" ", strip=True).lower().split())
+    return label.strip("[]()") in FEED_LABELS
+
+
+def safe_url(base, href):
+    url = urljoin(base, href).replace("\r", "").replace("\n", "")
+    if urlsplit(url).scheme not in {"http", "https"}:
+        return None
+    return url.replace(" ", "%20")
+
+
+def same_site(url, page_url):
+    return urlsplit(url).netloc.lower() == urlsplit(page_url).netloc.lower()
+
+
+def fetch(url, limit=MAX_DOWNLOAD):
+    request = Request(url, headers={"User-Agent": USER_AGENT, "Accept": "application/xml, text/xml, application/rss+xml, application/atom+xml, text/plain, */*;q=0.1"})
+    try:
+        with urlopen(request, timeout=REQUEST_TIMEOUT) as response:
+            data = response.read(limit + 1)
+            if len(data) > limit:
+                return None
+            return response.geturl(), response.headers.get_content_type(), data
+    except (HTTPError, URLError, TimeoutError, ValueError):
+        return None
+
+
+def local_name(tag):
+    return tag.rsplit("}", 1)[-1].lower()
+
+
+def xml_root(data):
+    try:
+        return ET.fromstring(data)
+    except ET.ParseError:
+        return None
+
+
+def validate_feed(url):
+    result = fetch(url)
+    if result is None:
+        return None
+    final_url, _, data = result
+    root = xml_root(data)
+    if root is not None and local_name(root.tag) in {"rss", "rdf", "feed"}:
+        return final_url
+    return None
+
+
+def ancestor_directories(page_url):
+    parsed = urlsplit(page_url)
+    path = parsed.path
+    if not path.endswith("/"):
+        path = path.rsplit("/", 1)[0] + "/"
+    parts = [part for part in path.split("/") if part]
+    directories = []
+    for count in range(len(parts), -1, -1):
+        prefix = "/" + "/".join(parts[:count])
+        if prefix != "/":
+            prefix += "/"
+        directories.append(f"{parsed.scheme}://{parsed.netloc}{prefix}")
+    return directories
+
+
+def common_candidates(page_url):
+    return [
+        urljoin(directory, candidate)
+        for directory in ancestor_directories(page_url)
+        for candidate in COMMON_FEED_PATHS
+    ]
+
+
+def sitemap_locations(page_url):
+    parsed = urlsplit(page_url)
+    origin = f"{parsed.scheme}://{parsed.netloc}/"
+    locations = [urljoin(origin, "sitemap.xml"), urljoin(origin, "sitemap_index.xml")]
+    robots = fetch(urljoin(origin, "robots.txt"), limit=256 * 1024)
+    if robots is not None:
+        _, _, data = robots
+        for line in data.decode("utf-8", errors="replace").splitlines():
+            key, separator, value = line.partition(":")
+            if separator and key.strip().lower() == "sitemap":
+                location = safe_url(origin, value.strip())
+                if location and same_site(location, page_url):
+                    locations.append(location)
+    return list(dict.fromkeys(locations))
+
+
+def feeds_from_sitemaps(page_url):
+    queue = sitemap_locations(page_url)
+    visited = set()
+    candidates = []
+
+    while queue and len(visited) < MAX_SITEMAPS:
+        sitemap_url = queue.pop(0)
+        if sitemap_url in visited or not same_site(sitemap_url, page_url):
+            continue
+        visited.add(sitemap_url)
+        result = fetch(sitemap_url)
+        if result is None:
+            continue
+        _, _, data = result
+        root = xml_root(data)
+        if root is None:
+            continue
+
+        locations = [
+            element.text.strip()
+            for element in root.iter()
+            if local_name(element.tag) == "loc" and element.text
+        ]
+        if local_name(root.tag) == "sitemapindex":
+            queue.extend(location for location in locations if same_site(location, page_url))
+            continue
+
+        for location in locations:
+            path = urlsplit(location).path
+            if FEED_PATH.search(path) or path.lower().endswith((".rss", ".atom")):
+                if same_site(location, page_url):
+                    candidates.append(location)
+
+    return candidates
+
+
+def discover_by_probing(page_url):
+    candidates = list(dict.fromkeys(feeds_from_sitemaps(page_url) + common_candidates(page_url)))
+    with ThreadPoolExecutor(max_workers=8) as executor:
+        results = executor.map(validate_feed, candidates)
+    return list(dict.fromkeys(result for result in results if result))
+
+
+page_url = os.environ["QUTE_URL"]
+with open(os.environ["QUTE_HTML"], encoding="utf-8") as html_file:
+    soup = BeautifulSoup(html_file, "html.parser")
+
+feeds = []
+for tag in soup.find_all(("link", "a"), href=True):
+    rel = {value.lower() for value in tag.get("rel", [])}
+    standard_feed = tag.name == "link" and "alternate" in rel and is_feed_link(tag)
+    explicit_feed = tag.name == "a" and is_feed_link(tag)
+    if not (standard_feed or explicit_feed):
+        continue
+
+    url = safe_url(page_url, tag["href"])
+    if url is None:
+        continue
+    if url not in feeds:
+        feeds.append(url)
+
+if not feeds:
+    feeds = discover_by_probing(page_url)
+
+with open(os.environ["QUTE_FIFO"], "w", encoding="utf-8") as fifo:
+    if feeds:
+        for feed in feeds:
+            fifo.write(f"open -t {feed}\n")
+    else:
+        fifo.write("message-info No RSS or Atom feeds found on this page\n")
