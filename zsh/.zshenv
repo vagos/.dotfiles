@@ -10,7 +10,7 @@ export TERM="screen-256color"
 export SD_ROOT=$HOME/bin
 export FZF_DEFAULT_COMMAND='find .'
 export SYSTEM_THEME="dark"
-export BROWSER_START_PAGE="vagos.lamprou.xyz"
+export BROWSER_START_PAGE="about:blank"
 export LS_COLORS='di=01;34'
 export CRYPTOGRAPHY_OPENSSL_NO_LEGACY=1
 
