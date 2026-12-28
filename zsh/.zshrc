@@ -49,7 +49,7 @@ alias tm='tmux'
 alias lg='lazygit -ucd ~/.config/lazygit'
 alias vim='nvim'
 alias vi='vim' 
-alias vr='nv-remote' # open file on remote instance
+alias vr='nvremote' # open file on remote instance
 alias cat='bat -p -P'
 
 alias buku='buku --np'
