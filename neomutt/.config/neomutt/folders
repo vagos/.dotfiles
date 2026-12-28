@@ -1,0 +1,22 @@
+# vim: filetype=neomuttrc
+
+macro index,pager gi "<change-folder>$spoolfile<enter>"     "go to inbox"
+macro index,pager gd "<change-folder>$postponed<enter>"     "go to drafts"
+macro index,pager gs "<change-folder>$record<enter>"        "go to sent"
+macro index,pager gt "<change-folder>$trash<enter>"         "go to trash"
+macro index,pager gj "<change-folder>$my_junk<enter>"       "go to junk"
+macro index,pager ga "<change-folder>$my_archive<enter>"    "go to archive"
+
+macro index,pager Mi ";<save-message>$spoolfile<enter>"     "move to inbox"
+macro index,pager Md ";<save-message>$postponed<enter>"     "move to drafts"
+macro index,pager Ms ";<save-message>$record<enter>"        "move to sent"
+macro index,pager Mt ";<save-message>$trash<enter>"         "move to trash"
+macro index,pager Mj ";<save-message>$my_junk<enter>"       "move to junk"
+macro index,pager Ma ";<save-message>$my_archive<enter>"    "move to archive"
+
+macro index,pager Ci ";<copy-message>$spoolfile<enter>"     "copy to inbox"
+macro index,pager Cd ";<copy-message>$postponed<enter>"     "copy to drafts"
+macro index,pager Cs ";<copy-message>$record<enter>"        "copy to sent"
+macro index,pager Ct ";<copy-message>$trash<enter>"         "copy to trash"
+macro index,pager Cj ";<copy-message>$my_junk<enter>"       "copy to junk"
+macro index,pager Ca ";<copy-message>$my_archive<enter>"    "copy to archive"
