@@ -14,3 +14,4 @@ neomutt/.config/neomutt/accounts
 pass/.password-store
 beets/.config/beets/*_token.json
 beets/.config/beets/state.pickle
+lazygit/.config/lazygit/state.yml.lock
