@@ -1,0 +1,30 @@
+#!/bin/env bash
+
+SERVER=/tmp/nvim-socket-$(tmux display-message -p "#S")
+TMUX_NVIM_WINDOW=$([ -f "$SERVER.window" ] && cat "$SERVER.window")
+
+if [ ! -S "$SERVER" ]; then
+    
+    TMUX_NVIM_WINDOW=$(tmux display-message -p '#{window_id}')
+    echo "$TMUX_NVIM_WINDOW" > "$SERVER.window"
+
+    nvim --listen "$SERVER" "$@"
+
+    exit 0
+fi
+
+if [ -z "$TMUX" ]; then
+    echo "Attaching to server..."
+    nvim "$@"
+    exit 0
+fi
+
+if [ -z "$*" ]; then
+    echo "Server is running at $SERVER"
+    tmux select-window -t "$TMUX_NVIM_WINDOW"
+    exit 1
+fi
+
+nvr --servername "$SERVER" --remote-tab "$@"
+echo "Opened \"$*\" on remote instance"
+tmux select-window -t "$TMUX_NVIM_WINDOW"

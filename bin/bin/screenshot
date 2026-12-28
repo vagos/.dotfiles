@@ -1,5 +1,7 @@
 #!/bin/env bash
 
-location="$home/files/screenshots/screenshot_$(date).png"
+dir="$HOME/var/screen"
+mkdir -p "$dir"
+location="$dir/screenshot_$(date).png"
 [[ $1 == 'window' ]] && maim -i "$(xdotool getactivewindow)" "$location" && notify-send "screenshot: " "$location"
 [[ $1 == 'screen' ]] && maim -s | tee "$location" | xclip -selection clipboard -t image/png && notify-send "screenshot: " "$location"
