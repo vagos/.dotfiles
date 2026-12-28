@@ -1,0 +1,4 @@
+#!/bin/bash
+
+bg=$(cat ~/.bg)
+i3lock --image "$bg" --tiling

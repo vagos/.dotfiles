@@ -1,0 +1,13 @@
+#!/bin/bash
+# Sets the Background to a random Image from the directory spcified by DIR
+
+min_width=500
+dir=~/var/wallpapers
+img=$1
+[ -z "$1" ] && img=$(find $dir -maxdepth 1 -follow -type f | shuf -n 1)
+echo "$img" > ~/.bg
+if (( $(identify -format %w "$img") < "$min_width" )); then
+    xwallpaper --tile "$img"
+else
+    xwallpaper --stretch "$img"
+fi

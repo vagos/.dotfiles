@@ -1,0 +1,10 @@
+#!/bin/bash
+image_path=$1
+base_folder=$(dirname "$image_path")
+
+for f in "$base_folder"/*; do
+  [[ "$f" = "$image_path" ]] && continue
+  images+=("$f")
+done
+
+sxiv "$image_path" "${images[@]}"
