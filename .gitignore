@@ -12,3 +12,5 @@ arbtt/.arbtt/capture.log.lck
 lazygit/.config/lazygit/state.yml
 neomutt/.config/neomutt/accounts
 pass/.password-store
+beets/.config/beets/*_token.json
+beets/.config/beets/state.pickle
