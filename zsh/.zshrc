@@ -35,6 +35,8 @@ set -o vi
 # Some extra keybinds
 bindkey -v
 
+export GPG_TTY=$(tty)
+
 # Aliases
 alias sudo="sudo "
 alias rg='rg --color=always'
