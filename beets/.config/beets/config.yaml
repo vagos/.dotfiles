@@ -10,7 +10,6 @@ paths:
 plugins:
   - edit
   - info
-  - describe
   - unimported
   - badfiles
   - fromfilename  
