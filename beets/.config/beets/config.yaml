@@ -36,6 +36,7 @@ plugins:
 
 fetchart:
   sources: "*"
+  lastfm_key: <<pass:beets/lastfm-key>>
 
 bandcamp: 
   art: true
@@ -62,6 +63,9 @@ badfiles:
 
 chroma:
   auto: yes
+
+acoustid:
+  apikey: <<pass:beets/acoustid-key>>
 
 convert:
   auto: yes
