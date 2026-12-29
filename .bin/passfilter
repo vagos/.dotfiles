@@ -1,0 +1,52 @@
+#!/usr/bin/env python3
+# Git filter: "smudge" fills <<pass:NAME>> placeholders from pass,
+# "clean" turns the secret values back into placeholders.
+import re
+import subprocess
+import sys
+
+PLACEHOLDER = re.compile(r"<<pass:([A-Za-z0-9._/-]+)>>")
+
+
+def secret(name):
+    out = subprocess.run(["pass", "show", name], capture_output=True, text=True)
+    if out.returncode != 0:
+        return None
+    return out.stdout.removesuffix("\n")
+
+
+def committed_names(path):
+    names = set()
+    for rev in (":" + path, "HEAD:" + path):
+        out = subprocess.run(["git", "cat-file", "blob", rev], capture_output=True, text=True)
+        names.update(PLACEHOLDER.findall(out.stdout))
+    return names
+
+
+def smudge(text, path):
+    def fill(match):
+        value = secret(match.group(1))
+        if value is None:
+            print(f"passfilter: {path}: cannot read {match.group(1)} from pass, leaving the placeholder", file=sys.stderr)
+            return match.group(0)
+        return value
+    return PLACEHOLDER.sub(fill, text)
+
+
+def clean(text, path):
+    missing = committed_names(path) - set(PLACEHOLDER.findall(text))
+    values = {}
+    for name in missing:
+        value = secret(name)
+        if value is None:
+            sys.exit(f"passfilter: {path}: cannot read {name} from pass; refusing to clean")
+        if value:
+            values[name] = value
+    for name, value in sorted(values.items(), key=lambda kv: -len(kv[1])):
+        text = text.replace(value, f"<<pass:{name}>>")
+    return text
+
+
+mode, path = sys.argv[1], sys.argv[2]
+data = sys.stdin.read()
+sys.stdout.write({"smudge": smudge, "clean": clean}[mode](data, path))

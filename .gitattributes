@@ -1,0 +1,5 @@
+mopidy/.config/mopidy/mopidy.conf filter=pass
+beets/.config/beets/config.yaml filter=pass
+beets/.config/beets/headers filter=pass
+beets/.config/beets/auth.json filter=pass
+mopidy/.config/mopidy/ytauth.json filter=pass
