@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 # Git filter: "smudge" fills <<pass:NAME>> placeholders from pass,
 # "clean" turns the secret values back into placeholders.
+import os
 import re
 import subprocess
 import sys
@@ -34,14 +35,15 @@ def smudge(text, path):
 
 
 def clean(text, path):
-    missing = committed_names(path) - set(PLACEHOLDER.findall(text))
+    store = os.environ.get("PASSWORD_STORE_DIR", os.path.expanduser("~/.password-store"))
     values = {}
-    for name in missing:
+    for name in committed_names(path) - set(PLACEHOLDER.findall(text)):
+        if not os.path.exists(f"{store}/{name}.gpg"):
+            continue
         value = secret(name)
-        if value is None:
-            sys.exit(f"passfilter: {path}: cannot read {name} from pass; refusing to clean")
-        if value:
-            values[name] = value
+        if not value or value not in text:
+            sys.exit(f"passfilter: {path}: cannot read {name} from pass, or the file's value differs; unlock your key or run `pass edit {name}`")
+        values[name] = value
     for name, value in sorted(values.items(), key=lambda kv: -len(kv[1])):
         text = text.replace(value, f"<<pass:{name}>>")
     return text
